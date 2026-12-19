@@ -86,7 +86,7 @@ npm run benchmark
 
 The browser checks use installed Chrome and a Python static server. For the service suite, install the Python requirements and run `python -m pytest -q backend`. A local warm benchmark processed 52,300 bars in about 105 ms. [Testing notes](TESTING.md) describe the environment, sample size and exclusions.
 
-Vercel builds the Next.js project from the repository root using `npm run build`. The static output is in `out/`. The live site was deployed from tested application sources. Automatic deployments from Git are not configured.
+Vercel builds the Next.js project from the repository root using `npm run build`. The static output is in `out/`. Every push to `main` on [GitHub](https://github.com/singhpratham586/QuantLab) triggers a production deployment on Vercel. Successful builds publish to [quantlab-lovat.vercel.app](https://quantlab-lovat.vercel.app). [GitHub Actions](https://github.com/singhpratham586/QuantLab/actions) runs the test suite independently.
 
 ## Technical notes
 

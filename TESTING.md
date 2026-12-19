@@ -15,7 +15,7 @@ Local browser tests use installed Chrome and a Python static server on 127.0.0.1
 
 ## Release evidence
 
-The production UI at revision `bebd997` passed the 21 Node tests, compiler and static build. All five browser tests passed locally and on [Vercel](https://quantlab-lovat.vercel.app). The service suite ran on Windows, Python 3.13 and transient SQLite databases. The Compose file passed configuration validation. Docker Desktop's engine was unavailable for a running Postgres test. The GitHub workflow has not been executed remotely.
+The production UI at revision `bebd997` passed the 21 Node tests, compiler and static build. All five browser tests passed locally and on [Vercel](https://quantlab-lovat.vercel.app). The service suite ran on Windows, Python 3.13 and transient SQLite databases. The Compose file passed configuration validation. Docker Desktop's engine was unavailable for a running Postgres test. The [GitHub Actions run for `2088b3b`](https://github.com/singhpratham586/QuantLab/actions/runs/50526137229) passed. GitHub runs the checks on pushes and pull requests. Vercel builds production from `main` independently.
 
 The [worked example](BACKTESTING_METHODOLOGY.md) uses five explicit daily bars. The Python suite independently checks a second case against NumPy. One test changes a volume observation and verifies that replay rejects the stale identifier.
 
