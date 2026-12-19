@@ -13,13 +13,24 @@ try {
   const data: Series[] = input.datasets?.length
     ? input.datasets.map((s: Series) => normalize(s.symbol, s.source, s.adjustment, s.bars))
     : samples
-  const result = run({ ...defaults, symbol: data[0].symbol, ...input.c }, data)
-  if (input.id && input.id !== result.id) throw Error('Replay identifier mismatch.')
-  let output: unknown = report(result, data)
-  if (input.task === 'search') output = search(result, data)
+  let output: unknown
   if (input.task === 'optimize') {
     const { prices } = aligned(data.slice(0, 3))
     output = optimize(prices, input.cap ?? 0.65, input.objective ?? 'Minimum variance')
+  } else {
+    const primary = data.find((s) => s.symbol === input.c?.symbol) ?? data[0]
+    const result = run(
+      {
+        ...defaults,
+        symbol: primary.symbol,
+        start: primary.bars[0].date,
+        end: primary.bars.at(-1)!.date,
+        ...input.c,
+      },
+      data,
+    )
+    if (input.id && input.id !== result.id) throw Error('Replay identifier mismatch.')
+    output = input.task === 'search' ? search(result, data) : report(result, data)
   }
   process.stdout.write(JSON.stringify(output))
 } catch (error) {

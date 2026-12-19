@@ -45,3 +45,20 @@ def test_models_have_held_out_folds():
         assert 0 <= fold["forest"]["accuracy"] <= 1
         assert 0 <= fold["logistic"]["accuracy"] <= 1
         assert fold["linear_rmse"] >= 0
+
+
+def test_custom_input_dates_and_optimizer():
+    bars = example()["datasets"][0]["bars"][:20]
+    shifted = [dict(bar, date=bar["date"].replace("2024", "2020")) for bar in bars]
+    dataset = {
+        "symbol": "XYZ",
+        "adjustment": "adjusted",
+        "source": "local",
+        "bars": shifted,
+    }
+    result = compute({"task": "backtest", "datasets": [dataset]})
+    assert result["c"]["start"] == shifted[0]["date"]
+    assert result["c"]["end"] == shifted[-1]["date"]
+    assets = [dict(dataset, symbol=s) for s in ["AAA", "BBB", "CCC"]]
+    allocation = compute({"task": "optimize", "datasets": assets, "cap": 0.5})
+    assert max(allocation["best"]["w"]) <= 0.5
