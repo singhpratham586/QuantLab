@@ -4,7 +4,7 @@ export const universe=['SPY','QQQ','AAPL','NVDA','MSFT','GLD']
 export function generate(symbol:string,seed=142){
  const index=universe.indexOf(symbol)
  const u=random(seed),v=random(444+index*232)
- const rows=[]
+ const rows:import('./data').Bar[]=[]
  let close=[478,410,182,55,364,187][index]
  const round=(v:number)=>Math.round(v*100)/100
  for(let t=Date.UTC(2024,0,1);t<Date.UTC(2026,0,1);t+=86400000){
