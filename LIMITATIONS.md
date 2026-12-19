@@ -1,0 +1,9 @@
+# Research limitations
+
+- The six built-in series are generated. Symbols are familiar labels for synthetic paths. Seed 7 was selected after inspecting several illustrative paths. The starting example is curated and cannot establish performance.
+- Daily input only. Supply appropriately licensed and adjusted OHLCV yourself. There is no live price feed, intraday order book, delisting universe, currency conversion or automated corporate-action service. Missing bars are skipped. An exchange holiday audit is available in the local API.
+- Orders assume whole shares, a fixed delay in observed bars, and unlimited liquidity at the modeled price. No borrowing, shorting, leverage, partial execution, taxes or variable market impact. Pairs Rotation alternates long positions. The optimizer uses a separate fractional-unit model.
+- The demonstration uses a fixed universe and repeated holdouts are accessible. Survivorship, selection and data-mining bias remain possible. The optimizer is a three-asset grid search. Bootstrap paths ignore serial dependence. Model comparisons are exploratory.
+- Interactive storage is per browser. Only 20 distinct runs are retained and opening an old run moves it to the front. The paper account resets when leaving its screen. Storage capacity and chart responsiveness depend on the device. Use exported reports for archival work.
+- The public site includes no server accounts, managed database, paid services, live brokerage, 3D surfaces or remote execution. The optional API is local. It uses SQLAlchemy table creation and polling with one JSON record per experiment. Schema migrations, distributed queues, persistent paper accounts and production identity management are outside this release.
+- The tests use a desktop browser at two viewport sizes. A physical phone, multi-user production load, service failover and a running Docker deployment were not verified.
