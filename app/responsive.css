@@ -6,3 +6,4 @@
 @media(max-width:376px){.app .riskCard{display:flex}.app .riskCard .gauge{height:120px}.app .balance em{display:none}.app .equity header .icon{display:none}.app .nodes small{white-space:normal}.app .fields{grid-template-columns:100%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 @media print{.app aside,.app .topbar,.app button,.app .history{display:none}.app .workspace{margin:0}.app .panel{break-inside:avoid}.app *{color:black;background:white!important}}
+@media(min-width:377px) and (max-width:560px){.app .gauge text:nth-last-child(4){font-size:34px}.app .gauge text:nth-last-child(3){font-size:15px}.app .gauge text:nth-last-child(-n+2){font-size:15px}.app .riskCard{grid-template-columns:43% 1fr;gap:0 8px}.app .riskCard dt{max-width:96px}}

@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'react'
-import {LayoutDashboard,ChartCandlestick,FlaskConical,History,ShieldCheck,ChartPie,BrainCircuit,Wallet,Files,Settings,BookOpen,PanelLeft,ChevronRight,Search,Workflow,ArrowUpRight,Command,Check,Database,ChevronDown,Activity} from 'lucide-react'
+import {LayoutDashboard,ChartCandlestick,FlaskConical,History,ShieldCheck,ChartPie,BrainCircuit,Wallet,Files,Settings,BookOpen,PanelLeft,ChevronRight,Search,Workflow,ArrowUpRight,ChevronDown} from 'lucide-react'
 import {Dialog} from './common'
 export const nav=[
  {label:'Workspace',pages:[['Overview',LayoutDashboard],['Market Explorer',ChartCandlestick],['Strategy Lab',FlaskConical],['Backtests',History],['Pipeline',Workflow]]},
@@ -8,7 +8,7 @@ export const nav=[
 ] as const
 export const pages=nav.flatMap(g=>g.pages.map(([p])=>p))
 type Props={page:string;go:(p:string)=>void;menu:boolean;toggle:()=>void;open:(p:string)=>void}
-export function Sidebar({page,go,toggle,open}:Props){
+export function Sidebar({page,go,open}:Props){
  return <aside><button className="brand" onClick={()=>go('Overview')}><img src="/icon.svg" alt="" width="32" height="32"/>QuantLab</button><nav>
  {nav.map(g=><div key={g.label}><small>{g.label}</small>{g.pages.map(([p,Icon])=><button key={p} aria-current={p===page?'page':undefined} onClick={()=>go(p)}><Icon/>{p}</button>)}</div>)}
  </nav><div className="asideBottom"><button onClick={()=>open('Guide')}><BookOpen/>Documentation<ArrowUpRight size={14}/></button><button onClick={()=>open('Settings')}><Settings/>Settings</button></div>

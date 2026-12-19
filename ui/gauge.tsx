@@ -1,6 +1,6 @@
 import {Run} from '../core/engine'
 import {Panel,Values,fmt,pct,LinkButton} from './common'
-import {Info} from 'lucide-react'
+
 export function Gauge({vol}:{vol:number|null}){
  const v=Math.min(1,(vol??0)/.4)
  const p=(t:number,d:number)=>[130-d*Math.cos(t*Math.PI),118-d*Math.sin(t*Math.PI)]

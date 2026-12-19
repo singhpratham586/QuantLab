@@ -1,7 +1,7 @@
 import {useMemo} from 'react'
 import {Workspace} from './session'
 import {Panel,fmt,pct,money,Values} from './common'
-import {RiskCard} from './gauge'
+
 import {Plot,useWidth,line,blue} from './chart'
 import {paths,stress} from '../core/stress'
 import {correlation,returns,quantile} from '../core/stats'

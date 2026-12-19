@@ -1,4 +1,4 @@
-import {Database,SlidersHorizontal,ChartNoAxesCombined,FlaskConical,ShieldCheck,FileChartColumn,Workflow,Check,ChevronRight,Activity,ArrowRight} from 'lucide-react'
+import {Database,SlidersHorizontal,ChartNoAxesCombined,FlaskConical,ShieldCheck,FileChartColumn,Workflow,Check,ChevronRight} from 'lucide-react'
 import {Workspace} from './session'
 import {Panel,LinkButton,fmt,money,pct,Values} from './common'
 import {useState} from 'react'

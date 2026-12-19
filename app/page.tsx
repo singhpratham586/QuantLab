@@ -1,6 +1,6 @@
 'use client'
 import {useEffect,useState,useRef} from 'react'
-import {Plus,Database,CalendarDays,ChevronDown,Download,Activity,Trash2} from 'lucide-react'
+import {Plus,Database,CalendarDays,ChevronDown,Trash2} from 'lucide-react'
 import {Topbar,Sidebar,pages,SearchBox} from '../ui/navigation'
 import {Workspace,demos,restore,persist,key} from '../ui/session'
 import {Run,run} from '../core/engine'
@@ -45,7 +45,7 @@ export default function Terminal(){
  }
  useEffect(()=>{
  try{const state=restore();if(state){load(state.data);save(state.runs)}}catch{notify('Could not load saved data. Showing the demo workspace.')}
- const sync=()=>{route(pages.find(s=>slug(s)===location.hash.slice(1))??'Overview');scrollTo(0,0)}
+ const sync=()=>{close();route(pages.find(s=>slug(s)===location.hash.slice(1))??'Overview');scrollTo(0,0)}
  const keyboard=(e:KeyboardEvent)=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!document.querySelector('dialog')){e.preventDefault();open('Search')}if(e.key==='Escape'&&innerWidth<991)flip(false)}
  sync();window.addEventListener('hashchange',sync);window.addEventListener('keydown',keyboard)
  return()=>{worker.current?.terminate();window.removeEventListener('hashchange',sync);window.removeEventListener('keydown',keyboard)}
@@ -62,7 +62,7 @@ export default function Terminal(){
  {modal==='Search'&&<SearchBox go={go} close={close}/>}
  {modal==='Run'&&<Configure initial={config} {...{data,error,close,submit,busy}}/>}
  {modal==='Settings'&&<Dialog name="Workspace settings" close={close}><Values rows={[[ 'Saved runs',runs.length],['Local datasets',data.length-samples.length],['Storage','This browser'],['Currency','USD'],['Engine',r.engineVersion]]}/><p>Reset removes imported data and saved runs from this browser. The five demo runs will be restored.</p><button onClick={()=>open('Reset')}><Trash2/>Reset workspace</button></Dialog>}
- {modal==='Reset'&&<Dialog name="Remove local runs and imports?" close={close}><footer><button onClick={close}>Cancel</button><button className="primary" onClick={()=>{localStorage.removeItem(key);load(samples);save(initial);go('Overview')}}>Reset workspace</button></footer></Dialog>}
+ {modal==='Reset'&&<Dialog name="Remove local runs and imports?" close={close}><footer><button onClick={close}>Cancel</button><button className="primary" onClick={()=>{try{localStorage.removeItem(key)}catch{notify('Storage unavailable. Reset applies in memory only.')}load(samples);save(initial);go('Overview')}}>Reset workspace</button></footer></Dialog>}
  {modal==='Guide'&&<Dialog name="QuantLab guide" close={close}><h3>Research. Simulate. Validate.</h3><p>Start with a demo or import daily OHLCV prices in Market Explorer. The five demo runs use invented prices for illustration.</p><p>Choose New backtest to set a strategy, costs and period. Open a saved run to make it the active portfolio. The orange line tracks your portfolio and the cyan line holds the primary instrument.</p><p>Use Pipeline to inspect each stage and Reports to export a complete replay. A dash indicates an undefined statistic. All research stays in this browser.</p><button className="primary" onClick={()=>go('Pipeline')}>Explore pipeline</button></Dialog>}
  {note&&<div role="status" className="notice">{note}</div>}
  </div>

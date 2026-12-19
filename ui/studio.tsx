@@ -1,6 +1,6 @@
 import {Workspace} from './session'
 import {Equity} from './equity'
-import {Panel,Values,money,pct,fmt,tone,Tabs} from './common'
+import {Panel,Values,money,pct,fmt,Tabs} from './common'
 import {Plot,red} from './chart'
 import {History} from './history'
 import {useState} from 'react'
