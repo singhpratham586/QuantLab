@@ -1,0 +1,14 @@
+{
+  "name": "quantlab-research",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "test": "tsx --test tests/*.test.ts",
+    "check": "tsc --noEmit",
+    "benchmark": "tsx scripts/benchmark.ts",
+    "e2e": "playwright test"
+  },
+  "engines": {"node": ">=22.16"}
+}
