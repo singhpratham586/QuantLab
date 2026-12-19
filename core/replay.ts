@@ -24,7 +24,8 @@ export function replay(c:Config,bars:Bar[],peer:Bar[],targets:number[]){
  const open=target===1?bar.open:peer[i].open
  const unit=priceFor(open,'Buy',c)*(1+c.fee/10000)
  let qty=Math.floor(book.cash*(c.size/100)/unit)
- if(qty*unit>book.cash)qty--
+ const gross=qty*priceFor(open,'Buy',c)
+ if(gross+gross*c.fee/10000>book.cash)qty--
  trade(target===1?c.symbol:c.pair,'Buy',open,qty)
  }
  last=target

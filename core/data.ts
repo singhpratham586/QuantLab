@@ -3,7 +3,8 @@ export type Series={symbol:string;source:string;adjustment:'synthetic'|'adjusted
 export const columns=['date','open','high','low','close','volume'] as const
 export function fingerprint(value:unknown) {
  let id=2166136261
- for(const char of JSON.stringify(value)) id=Math.imul(id^char.charCodeAt(0),16777619)
+ const stable=JSON.stringify(value,(_,item)=>item&&typeof item==='object'&&!Array.isArray(item)?Object.fromEntries(Object.entries(item).sort(([a],[b])=>a<b?-1:a>b?1:0)):item)
+ for(const char of stable) id=Math.imul(id^char.charCodeAt(0),16777619)
  return (id>>>0).toString(16).padStart(8,'0')
 }
 export function iso(value:string){
