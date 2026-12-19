@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
 import { run } from '../core/engine'
 import { defaults } from '../core/config'
 import { Series } from '../core/data'
@@ -9,7 +9,8 @@ import { search } from '../core/search'
 import { optimize, aligned } from '../core/portfolio'
 
 try {
-  const input = JSON.parse(readFileSync(0, 'utf8'))
+  const [source, destination] = process.argv.slice(2)
+  const input = JSON.parse(readFileSync(source ?? 0, 'utf8').replace(/^\uFEFF/, ''))
   const data: Series[] = input.datasets?.length
     ? input.datasets.map((s: Series) => normalize(s.symbol, s.source, s.adjustment, s.bars))
     : samples
@@ -32,7 +33,9 @@ try {
     if (input.id && input.id !== result.id) throw Error('Replay identifier mismatch.')
     output = input.task === 'search' ? search(result, data) : report(result, data)
   }
-  process.stdout.write(JSON.stringify(output))
+  const serialized = JSON.stringify(output)
+  if (destination) writeFileSync(destination, serialized, { flag: 'wx' })
+  else process.stdout.write(serialized)
 } catch (error) {
   console.error(error instanceof Error ? error.message : 'Invalid request')
   process.exitCode = 1

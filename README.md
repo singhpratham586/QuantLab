@@ -65,10 +65,10 @@ Open [localhost:3000](http://localhost:3000). The Next.js application requires n
 Save a downloaded report as `report.json` outside version control. From the repository root, run the following command, replacing the input path if needed.
 
 ```sh
-node -e "const fs=require('node:fs'),cp=require('node:child_process');const input=fs.readFileSync('report.json');const out=cp.execFileSync(process.execPath,['--import','tsx','scripts/replay.ts'],{input,maxBuffer:32000000});fs.writeFileSync('replayed.json',out)"
+node --import tsx scripts/replay.ts report.json replayed.json
 ```
 
-The CLI normalizes the supplied prices and checks the expected run ID. Compare the equity arrays and fill logs. IDs are lightweight change detectors. Keep your original export and engine revision.
+The CLI normalizes the supplied prices and checks the expected run ID. It refuses to overwrite an existing output file. Compare the equity arrays and fill logs. IDs are lightweight change detectors. Keep your original export and engine revision.
 
 ### Optional Python service
 

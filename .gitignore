@@ -16,3 +16,7 @@ test-results/
 playwright-report/
 coverage/
 *.log
+.ruff_cache/
+report.json
+replayed.json
+quantlab-*.json

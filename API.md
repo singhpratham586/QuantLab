@@ -10,7 +10,7 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r backend/requirements.txt
 $key = .venv\Scripts\python.exe -c "import secrets; print(secrets.token_hex(32))"
 $env:QUANTLAB_KEYS = @{researcher=$key} | ConvertTo-Json -Compress
-.venv\Scripts\python.exe -m uvicorn backend.api:app --host 127.0.0.1 --port 8000
+$api = Start-Process -FilePath .venv\Scripts\python.exe -ArgumentList '-m','uvicorn','backend.api:app','--host','127.0.0.1','--port','8000' -WindowStyle Hidden -PassThru
 ```
 
 Keep the first shell open. In a second shell in the same directory, start the worker.
@@ -19,7 +19,16 @@ Keep the first shell open. In a second shell in the same directory, start the wo
 .venv\Scripts\python.exe -m backend.worker
 ```
 
-Use the locally generated key with the **Authorize** dialog at [interactive API docs](http://127.0.0.1:8000/docs). To keep the key in the original shell, run the server in another terminal with your own environment manager. OpenAPI JSON is available at `/openapi.json`. The default database is `quantlab.sqlite` in the working directory.
+The first shell still holds the key. Submit an experiment and fetch its status there. Repeat the final command until the job finishes.
+
+```powershell
+$headers = @{ Authorization = "Bearer $key" }
+$uri = 'http://127.0.0.1:8000/experiments'
+$job = Invoke-RestMethod -Uri $uri -Method Post -Headers $headers -ContentType 'application/json' -Body '{}'
+Invoke-RestMethod -Uri "$uri/$($job.id)" -Headers $headers
+```
+
+Stop the API with `Stop-Process -Id $api.Id` and interrupt the worker with Ctrl+C. The [interactive API docs](http://127.0.0.1:8000/docs) include an **Authorize** dialog. OpenAPI JSON is available at `/openapi.json`. The default database is `quantlab.sqlite` in the working directory.
 
 ### PostgreSQL alternative
 
