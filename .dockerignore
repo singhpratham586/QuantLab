@@ -1,0 +1,11 @@
+**
+!package*.json
+!tsconfig.json
+!scripts/
+!scripts/*.ts
+!core/
+!core/*.ts
+!backend/
+!backend/*.py
+!backend/requirements.txt
+!backend/Dockerfile

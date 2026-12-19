@@ -1,0 +1,14 @@
+.env*
+.venv
+backend
+tests
+scripts
+docs
+e2e
+test-results
+data
+*.sqlite*
+*.log
+.github
+compose.yaml
+playwright.config.ts
