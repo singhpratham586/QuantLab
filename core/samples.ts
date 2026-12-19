@@ -1,7 +1,7 @@
 import {normalize} from './normalize'
 import {random,normal} from './random'
 export const universe=['SPY','QQQ','AAPL','NVDA','MSFT','GLD']
-export function generate(symbol:string,seed=142){
+export function generate(symbol:string,seed=7){
  const index=universe.indexOf(symbol)
  const u=random(seed),v=random(444+index*232)
  const rows:import('./data').Bar[]=[]
